@@ -176,7 +176,7 @@ def engineer_all(
             out = features_dir / f"{symbol}.parquet"
             featured.to_parquet(out, engine="pyarrow")
             logger.info(
-                "[%d/%d] Features generated for %s — %d rows",
+                "[%d/%d] Features generated for %s - %d rows",
                 idx,
                 total,
                 symbol,

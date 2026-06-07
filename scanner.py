@@ -99,7 +99,7 @@ def scan_market(
 
         if idx % 50 == 0:
             logger.info(
-                "[%d/%d] Scanned — %d signals so far", idx, total, len(all_signals)
+                "[%d/%d] Scanned - %d signals so far", idx, total, len(all_signals)
             )
 
     if not all_signals:
@@ -145,13 +145,13 @@ def export_scan_results(
 def print_console_report(results: pd.DataFrame, top_n: int = 20) -> None:
     """Print a formatted console report of the top N opportunities."""
     if results.empty:
-        print("\n═══ No signals found ═══\n")
+        print("\n=== No signals found ===\n")
         return
 
     top = results.head(top_n)
-    print("\n" + "═" * 100)
-    print("  NSE SWING ENGINE — DAILY SCAN REPORT")
-    print("═" * 100)
+    print("\n" + "=" * 100)
+    print("  NSE SWING ENGINE - DAILY SCAN REPORT")
+    print("=" * 100)
 
     cols = [
         "symbol",
@@ -166,9 +166,9 @@ def print_console_report(results: pd.DataFrame, top_n: int = 20) -> None:
     display_cols = [c for c in cols if c in top.columns]
     print(top[display_cols].to_string(index=False))
 
-    print("═" * 100)
+    print("=" * 100)
     print(f"  Total signals: {len(results)}  |  Showing top {top_n}")
-    print("═" * 100 + "\n")
+    print("=" * 100 + "\n")
 
 
 # ── CLI ──────────────────────────────────────────────────────────────────

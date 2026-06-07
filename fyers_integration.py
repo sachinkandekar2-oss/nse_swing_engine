@@ -253,7 +253,7 @@ class FyersClient:
         message = response.get("message", str(response))
 
         logger.info(
-            "Live order: %s %s — %s: %s",
+            "Live order: %s %s - %s: %s",
             order.side.value,
             order.symbol,
             status,

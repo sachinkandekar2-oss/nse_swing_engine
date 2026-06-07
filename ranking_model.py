@@ -44,7 +44,7 @@ def predict_probabilities(
         model = load_ml_model(model_name, model_dir)
 
     if model is None:
-        logger.warning("No ML model available — returning 0.5 default")
+        logger.warning("No ML model available - returning 0.5 default")
         return pd.Series(0.5, index=df.index)
 
     available_cols = [c for c in FEATURE_COLS if c in df.columns]

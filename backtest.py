@@ -300,9 +300,9 @@ def run_backtest(
 
 def _print_metrics(r: BacktestResult) -> None:
     """Print backtest metrics to console."""
-    print(f"\n{'═' * 60}")
-    print(f"  BACKTEST RESULTS — {r.strategy}")
-    print(f"{'═' * 60}")
+    print(f"\n{'=' * 60}")
+    print(f"  BACKTEST RESULTS - {r.strategy}")
+    print(f"{'=' * 60}")
     print(f"  Total Trades:   {r.total_trades}")
     print(f"  Win Rate:       {r.win_rate:.1%}")
     print(f"  Profit Factor:  {r.profit_factor:.2f}")
@@ -316,7 +316,7 @@ def _print_metrics(r: BacktestResult) -> None:
     print(f"  Ulcer Index:    {r.ulcer_index:.4f}")
     print(f"  Risk of Ruin:   {r.risk_of_ruin:.4f}")
     print(f"  Total PnL:      {r.total_pnl:.2f}")
-    print(f"{'═' * 60}\n")
+    print(f"{'=' * 60}\n")
 
 
 # ── CLI ──────────────────────────────────────────────────────────────────

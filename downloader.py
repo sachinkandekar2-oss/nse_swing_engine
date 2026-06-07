@@ -70,7 +70,7 @@ def download_symbol(
 
             if len(df) < 50:
                 logger.warning(
-                    "%s has only %d rows — likely delisted or illiquid",
+                    "%s has only %d rows - likely delisted or illiquid",
                     symbol,
                     len(df),
                 )
@@ -78,7 +78,7 @@ def download_symbol(
 
             out_path = output_dir / f"{symbol}.parquet"
             df.to_parquet(out_path, engine="pyarrow")
-            logger.info("Downloaded %s — %d rows → %s", symbol, len(df), out_path)
+            logger.info("Downloaded %s - %d rows -> %s", symbol, len(df), out_path)
             return df
 
         except Exception as exc:

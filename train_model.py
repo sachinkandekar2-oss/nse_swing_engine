@@ -169,7 +169,7 @@ def evaluate_model(model, X: pd.DataFrame, y: pd.Series, name: str) -> dict:
         "std_auc": round(float(np.std(aucs)), 4),
     }
     logger.info(
-        "%s — Accuracy: %.4f, AUC: %.4f (±%.4f)",
+        "%s - Accuracy: %.4f, AUC: %.4f (+/-%.4f)",
         name,
         metrics["mean_accuracy"],
         metrics["mean_auc"],

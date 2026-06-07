@@ -200,9 +200,9 @@ def print_summary(ranked_df: pd.DataFrame, top_n: int = 10) -> None:
         print("\nNo opportunities found.\n")
         return
 
-    print(f"\n{'═' * 100}")
-    print("  NSE SWING ENGINE — DAILY REPORT SUMMARY")
-    print(f"{'═' * 100}")
+    print(f"\n{'=' * 100}")
+    print("  NSE SWING ENGINE - DAILY REPORT SUMMARY")
+    print(f"{'=' * 100}")
     print(f"\n  Total Signals: {len(ranked_df)}")
 
     for strategy in ranked_df["strategy"].unique():
@@ -213,7 +213,7 @@ def print_summary(ranked_df: pd.DataFrame, top_n: int = 10) -> None:
     cols = ["symbol", "strategy", "signal", "final_score", "entry", "stop", "target"]
     available = [c for c in cols if c in ranked_df.columns]
     print(ranked_df.head(top_n)[available].to_string(index=False))
-    print(f"{'═' * 100}\n")
+    print(f"{'=' * 100}\n")
 
 
 # ── CLI ──────────────────────────────────────────────────────────────────
