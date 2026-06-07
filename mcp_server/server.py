@@ -100,6 +100,213 @@ TOOLS: dict[str, dict] = {
             },
         },
     },
+    # ── Professional Options Trading Tools ────────────────────────────────
+    "detect_unusual_options_activity": {
+        "description": (
+            "Detect Unusual Options Activity (UOA) — abnormal volume/OI spikes "
+            "indicating smart money positioning. Finds block trades and sweep orders."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol (e.g., RELIANCE).",
+                },
+                "volume_threshold": {
+                    "type": "number",
+                    "default": 3.0,
+                    "description": "Volume/OI ratio threshold (default 3x).",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "detect_gamma_squeeze": {
+        "description": (
+            "Detect potential gamma squeeze setups — massive call OI concentrated "
+            "near spot price forcing market maker delta-hedging."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+                "concentration_threshold": {
+                    "type": "number",
+                    "default": 0.30,
+                    "description": "Gamma concentration threshold (0-1).",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "scan_iv_opportunities": {
+        "description": (
+            "Scan for IV Rank/Percentile opportunities. High IV (>80%) = sell premium "
+            "(iron condors, strangles). Low IV (<20%) = buy premium (straddles, debit spreads)."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+                "high_threshold": {
+                    "type": "number",
+                    "default": 80.0,
+                    "description": "IV Rank threshold for sell setups.",
+                },
+                "low_threshold": {
+                    "type": "number",
+                    "default": 20.0,
+                    "description": "IV Rank threshold for buy setups.",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "compute_max_pain": {
+        "description": (
+            "Compute Max Pain — the expiry price where option writers lose the least. "
+            "Spot tends to gravitate toward max pain near expiry."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "analyze_volatility_skew": {
+        "description": (
+            "Analyze IV skew across strikes to detect directional bets. "
+            "Reverse skew (high OTM call IV) = bullish speculation. "
+            "Steep put skew = fear/hedging."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "detect_straddle_breakout": {
+        "description": (
+            "Detect straddle breakout setups — stocks where expected move exceeds "
+            "implied move (low IV + breakout context = cheap straddles)."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "analyze_options_flow": {
+        "description": (
+            "Analyze options flow — net premium direction, block trades, "
+            "and institutional positioning bias (bullish/bearish/neutral)."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "compute_oi_support_resistance": {
+        "description": (
+            "Identify key support/resistance levels from strike-wise OI positioning. "
+            "High Put OI = support (writers defend). High Call OI = resistance."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "screen_iron_condor": {
+        "description": (
+            "Screen for Iron Condor setups — premium selling in high-IV "
+            "range-bound stocks. Returns defined risk/reward with strike levels."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+                "min_iv_rank": {
+                    "type": "number",
+                    "default": 60.0,
+                    "description": "Minimum IV Rank for qualification.",
+                },
+                "wing_width_pct": {
+                    "type": "number",
+                    "default": 5.0,
+                    "description": "OTM distance for short strikes (%).",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
+    "screen_put_writing": {
+        "description": (
+            "Screen for cash-secured put writing at support levels. "
+            "'Get paid to wait' strategy — sell OTM puts for income at levels you'd buy."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "symbol": {
+                    "type": "string",
+                    "description": "NSE stock symbol.",
+                },
+                "min_iv_rank": {
+                    "type": "number",
+                    "default": 40.0,
+                    "description": "Minimum IV Rank.",
+                },
+                "otm_distance_pct": {
+                    "type": "number",
+                    "default": 5.0,
+                    "description": "OTM distance below spot (%).",
+                },
+                "min_annualized_return": {
+                    "type": "number",
+                    "default": 12.0,
+                    "description": "Minimum annualized return (%).",
+                },
+            },
+            "required": ["symbol"],
+        },
+    },
 }
 
 
@@ -121,6 +328,17 @@ def call_tool(name: str, arguments: dict) -> dict:
         "institutional_breakouts": _handle_institutional_breakouts,
         "portfolio_summary": _handle_portfolio_summary,
         "generate_report": _handle_generate_report,
+        # Professional Options Trading Tools
+        "detect_unusual_options_activity": _handle_detect_uoa,
+        "detect_gamma_squeeze": _handle_detect_gamma_squeeze,
+        "scan_iv_opportunities": _handle_scan_iv_opportunities,
+        "compute_max_pain": _handle_compute_max_pain,
+        "analyze_volatility_skew": _handle_analyze_volatility_skew,
+        "detect_straddle_breakout": _handle_detect_straddle_breakout,
+        "analyze_options_flow": _handle_analyze_options_flow,
+        "compute_oi_support_resistance": _handle_oi_support_resistance,
+        "screen_iron_condor": _handle_screen_iron_condor,
+        "screen_put_writing": _handle_screen_put_writing,
     }
 
     handler = handlers.get(name)
@@ -269,6 +487,158 @@ def _handle_generate_report(args: dict) -> dict:
     return {
         "reports": {fmt: str(p) for fmt, p in paths.items()},
         "total_signals": len(ranked),
+    }
+
+
+# ── Options Analytics Handlers ───────────────────────────────────────────
+
+
+def _get_option_chain(symbol: str) -> "OptionChainData":
+    """Get option chain data for a symbol (sample or live via Fyers)."""
+    from options_analytics import create_sample_option_chain
+
+    # In production: fetch from Fyers/NSE API
+    # For now: return sample chain with correct symbol
+    chain = create_sample_option_chain(symbol)
+    return chain
+
+
+def _handle_detect_uoa(args: dict) -> dict:
+    from options_analytics import detect_unusual_options_activity
+    from dataclasses import asdict
+
+    symbol = args["symbol"]
+    threshold = args.get("volume_threshold", 3.0)
+    chain = _get_option_chain(symbol)
+    setups = detect_unusual_options_activity(chain, volume_threshold=threshold)
+    return {
+        "symbol": symbol,
+        "setups": [asdict(s) for s in setups],
+        "count": len(setups),
+        "interpretation": (
+            f"Found {len(setups)} unusual activity signals. "
+            "Large volume relative to OI indicates institutional positioning."
+        ),
+    }
+
+
+def _handle_detect_gamma_squeeze(args: dict) -> dict:
+    from options_analytics import detect_gamma_squeeze
+    from dataclasses import asdict
+
+    symbol = args["symbol"]
+    threshold = args.get("concentration_threshold", 0.30)
+    chain = _get_option_chain(symbol)
+    setups = detect_gamma_squeeze(chain, gamma_concentration_threshold=threshold)
+    return {
+        "symbol": symbol,
+        "setups": [asdict(s) for s in setups],
+        "count": len(setups),
+        "spot_price": chain.spot_price,
+    }
+
+
+def _handle_scan_iv_opportunities(args: dict) -> dict:
+    from options_analytics import scan_iv_opportunities
+    from dataclasses import asdict
+
+    symbol = args["symbol"]
+    high_thresh = args.get("high_threshold", 80.0)
+    low_thresh = args.get("low_threshold", 20.0)
+    chain = _get_option_chain(symbol)
+    setups = scan_iv_opportunities(
+        chain,
+        high_iv_rank_threshold=high_thresh,
+        low_iv_rank_threshold=low_thresh,
+    )
+    return {
+        "symbol": symbol,
+        "setups": [asdict(s) for s in setups],
+        "count": len(setups),
+    }
+
+
+def _handle_compute_max_pain(args: dict) -> dict:
+    from options_analytics import compute_max_pain
+
+    symbol = args["symbol"]
+    chain = _get_option_chain(symbol)
+    return compute_max_pain(chain)
+
+
+def _handle_analyze_volatility_skew(args: dict) -> dict:
+    from options_analytics import analyze_volatility_skew
+
+    symbol = args["symbol"]
+    chain = _get_option_chain(symbol)
+    return analyze_volatility_skew(chain)
+
+
+def _handle_detect_straddle_breakout(args: dict) -> dict:
+    from options_analytics import detect_straddle_breakout
+    from dataclasses import asdict
+
+    symbol = args["symbol"]
+    chain = _get_option_chain(symbol)
+    setups = detect_straddle_breakout(chain)
+    return {
+        "symbol": symbol,
+        "setups": [asdict(s) for s in setups],
+        "count": len(setups),
+    }
+
+
+def _handle_analyze_options_flow(args: dict) -> dict:
+    from options_analytics import analyze_options_flow
+
+    symbol = args["symbol"]
+    chain = _get_option_chain(symbol)
+    return analyze_options_flow(chain)
+
+
+def _handle_oi_support_resistance(args: dict) -> dict:
+    from options_analytics import compute_oi_support_resistance
+
+    symbol = args["symbol"]
+    chain = _get_option_chain(symbol)
+    return compute_oi_support_resistance(chain)
+
+
+def _handle_screen_iron_condor(args: dict) -> dict:
+    from options_analytics import screen_iron_condor
+    from dataclasses import asdict
+
+    symbol = args["symbol"]
+    min_iv = args.get("min_iv_rank", 60.0)
+    wing_width = args.get("wing_width_pct", 5.0)
+    chain = _get_option_chain(symbol)
+    setups = screen_iron_condor(chain, min_iv_rank=min_iv, wing_width_pct=wing_width)
+    return {
+        "symbol": symbol,
+        "setups": [asdict(s) for s in setups],
+        "count": len(setups),
+    }
+
+
+def _handle_screen_put_writing(args: dict) -> dict:
+    from options_analytics import screen_put_writing
+    from dataclasses import asdict
+
+    symbol = args["symbol"]
+    min_iv = args.get("min_iv_rank", 40.0)
+    otm_dist = args.get("otm_distance_pct", 5.0)
+    min_return = args.get("min_annualized_return", 12.0)
+    chain = _get_option_chain(symbol)
+    setups = screen_put_writing(
+        chain,
+        min_iv_rank=min_iv,
+        otm_distance_pct=otm_dist,
+        min_annualized_return=min_return,
+    )
+    return {
+        "symbol": symbol,
+        "setups": [asdict(s) for s in setups],
+        "count": len(setups),
     }
 
 
