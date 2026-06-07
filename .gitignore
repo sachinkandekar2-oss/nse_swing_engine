@@ -1,0 +1,39 @@
+# Data
+data/raw/*.parquet
+data/features/*.parquet
+data/oi/*.parquet
+data/cache/*.pkl
+
+# Models
+models/*.pkl
+models/*.joblib
+
+# Reports
+reports/*.csv
+reports/*.xlsx
+reports/*.html
+
+# Backtests
+backtests/*.csv
+
+# Logs
+logs/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
